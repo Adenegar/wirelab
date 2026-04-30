@@ -1,0 +1,17 @@
+# HTTP
+alert tcp any any -> any 80 (msg:"HTTP GET request"; content:"GET"; sid:1001;)
+alert tcp any any -> any 80 (msg:"HTTP POST request"; content:"POST"; sid:1002;)
+alert tcp any any -> any 80 (msg:"HTTP Host header"; content:"Host:"; sid:1003;)
+
+# SSH
+alert tcp any any -> any 22 (msg:"SSH connection attempt"; sid:2001;)
+
+# DNS
+alert udp any any -> any 53 (msg:"DNS query"; sid:3001;)
+
+# Suspicious patterns
+alert tcp any any -> any any (msg:"Possible NOP sled"; content:"|90 90 90 90|"; sid:4001;)
+alert tcp any any -> any any (msg:"Possible /bin/sh"; content:"/bin/sh"; nocase; sid:4002;)
+alert tcp any any -> any any (msg:"Possible cmd.exe"; content:"cmd.exe"; nocase; sid:4003;)
+alert tcp any any -> any any (msg:"SQL injection attempt"; content:"' OR '1'='1"; nocase; sid:4004;)
+alert tcp any any -> any any (msg:"Directory traversal"; content:"../"; sid:4005;)
